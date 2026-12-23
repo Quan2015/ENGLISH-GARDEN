@@ -1,0 +1,8 @@
+{
+  "name": "Remix English Garden – The World of Gardening",
+  "description": "A 2D top-down gardening, gentle survival, and English learning adventure world with AI NPC tutors and multiplayer servers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private player account metadata and character customization.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["gardener_green", "botanist_amber", "ranger_teal", "scholar_berry"]
+        },
+        "lastServerId": {
+          "type": "string",
+          "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "characterId", "lastServerId", "createdAt", "updatedAt"]
+    },
+    "PlayerSave": {
+      "title": "PlayerSave",
+      "description": "Strictly isolated per-player, per-server game state including private garden plots, inventory, stats, quests, and English progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverId": {
+          "type": "string",
+          "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["gardener_green", "botanist_amber", "ranger_teal", "scholar_berry"]
+        },
+        "coins": { "type": "number" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "energy": { "type": "number" },
+        "maxEnergy": { "type": "number" },
+        "hunger": { "type": "number" },
+        "health": { "type": "number" },
+        "day": { "type": "number" },
+        "timeOfDay": { "type": "number" },
+        "daysWithoutSleep": { "type": "number" },
+        "weather": { "type": "string", "enum": ["sunny", "breezy", "rainy"] },
+        "playerX": { "type": "number" },
+        "playerY": { "type": "number" },
+        "gardenTier": { "type": "number" },
+        "houseUpgrades": { "type": "number" },
+        "equippedSlot": { "type": "number" },
+        "wateringCanLevel": { "type": "number" },
+        "wateringCanWater": { "type": "number" },
+        "gardenPlots": { "type": "array" },
+        "inventory": { "type": "array" },
+        "learnedWords": { "type": "array" },
+        "quests": { "type": "array" },
+        "discoveredAreas": { "type": "array" },
+        "showVietnamese": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "serverId",
+        "displayName",
+        "characterId",
+        "coins",
+        "xp",
+        "level",
+        "energy",
+        "maxEnergy",
+        "hunger",
+        "health",
+        "day",
+        "timeOfDay",
+        "daysWithoutSleep",
+        "weather",
+        "playerX",
+        "playerY",
+        "gardenTier",
+        "houseUpgrades",
+        "equippedSlot",
+        "wateringCanLevel",
+        "wateringCanWater",
+        "gardenPlots",
+        "inventory",
+        "learnedWords",
+        "quests",
+        "discoveredAreas",
+        "showVietnamese",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public per-server leaderboard snapshot (no PII) for coins, learned English words, and translation duel scores.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverId": {
+          "type": "string",
+          "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["gardener_green", "botanist_amber", "ranger_teal", "scholar_berry"]
+        },
+        "level": { "type": "number" },
+        "coins": { "type": "number" },
+        "wordsCount": { "type": "number" },
+        "duelScore": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "serverId", "displayName", "characterId", "level", "coins", "wordsCount", "duelScore", "updatedAt"]
+    },
+    "PlayerPresence": {
+      "title": "PlayerPresence",
+      "description": "Public live online presence on a server (no PII or private garden data) for cross-instance multiplayer sync.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serverId": {
+          "type": "string",
+          "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "characterId": {
+          "type": "string",
+          "enum": ["gardener_green", "botanist_amber", "ranger_teal", "scholar_berry"]
+        },
+        "level": { "type": "number" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "dir": { "type": "string", "enum": ["up", "down", "left", "right"] },
+        "anim": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "inPrivateGarden": { "type": "boolean" },
+        "chatText": { "type": "string", "maxLength": 140 },
+        "chatAt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "serverId", "displayName", "characterId", "level", "x", "y", "dir", "anim", "inPrivateGarden", "chatText", "chatAt", "updatedAt"]
+    },
+    "DuelQueueEntry": {
+      "title": "DuelQueueEntry",
+      "description": "Active player waiting for a live 1v1 Translation Duel on a server (zero PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "characterId": { "type": "string", "enum": ["gardener_green", "botanist_amber", "ranger_teal", "scholar_berry"] },
+        "level": { "type": "number" },
+        "direction": { "type": "string", "enum": ["mixed", "en_to_vi", "vi_to_en"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "serverId", "displayName", "characterId", "level", "direction", "topic", "createdAt"]
+    },
+    "DuelRoom": {
+      "title": "DuelRoom",
+      "description": "Live 1v1 Translation Duel room shared strictly between hostUid and guestUid.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"] },
+        "hostUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guestUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerUids": { "type": "array" },
+        "direction": { "type": "string", "enum": ["mixed", "en_to_vi", "vi_to_en"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["matched", "playing", "finished", "abandoned"] },
+        "hostProfile": { "type": "object" },
+        "guestProfile": { "type": "object" },
+        "questions": { "type": "array" },
+        "hostState": { "type": "object" },
+        "guestState": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "roomId",
+        "serverId",
+        "hostUid",
+        "guestUid",
+        "playerUids",
+        "direction",
+        "topic",
+        "status",
+        "hostProfile",
+        "guestProfile",
+        "questions",
+        "hostState",
+        "guestState",
+        "updatedAt"
+      ]
+    },
+    "DuelInvite": {
+      "title": "DuelInvite",
+      "description": "Direct 1v1 Translation Duel challenge sent from one player to another on the same server.",
+      "type": "object",
+      "properties": {
+        "inviteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"] },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromProfile": { "type": "object" },
+        "toProfile": { "type": "object" },
+        "direction": { "type": "string", "enum": ["mixed", "en_to_vi", "vi_to_en"] },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "declined", "cancelled"] },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "inviteId",
+        "serverId",
+        "fromUid",
+        "toUid",
+        "fromProfile",
+        "toProfile",
+        "direction",
+        "topic",
+        "status",
+        "roomId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoinDonation": {
+      "title": "CoinDonation",
+      "description": "Peer-to-peer coin gift queued for atomic claim by the recipient without cross-user write access to private saves.",
+      "type": "object",
+      "properties": {
+        "donationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverId": { "type": "string", "enum": ["green-valley", "sunny-farm", "blue-lake", "flower-town"] },
+        "fromUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromName": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "toName": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "amount": { "type": "number" },
+        "message": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["pending", "claimed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "donationId",
+        "serverId",
+        "fromUid",
+        "toUid",
+        "fromName",
+        "toName",
+        "amount",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only player profile document."
+    },
+    "/players/{uid}/saves/{serverId}": {
+      "schema": { "$ref": "#/entities/PlayerSave" },
+      "description": "Owner-only per-server save state containing the player's private garden, inventory, quests, and learning progress."
+    },
+    "/leaderboards/{serverId}/entries/{uid}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public per-server leaderboard standings (coins, vocabulary count, translation duel points) without PII."
+    },
+    "/servers/{serverId}/presence/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerPresence" },
+      "description": "Live multiplayer presence and public chat bubbles per server without PII or private garden data."
+    },
+    "/servers/{serverId}/duelQueue/{uid}": {
+      "schema": { "$ref": "#/entities/DuelQueueEntry" },
+      "description": "Matchmaking queue for live 1v1 Translation Duels per server."
+    },
+    "/servers/{serverId}/duelRooms/{roomId}": {
+      "schema": { "$ref": "#/entities/DuelRoom" },
+      "description": "Live 1v1 Translation Duel rooms accessible only to the two matched participants."
+    },
+    "/servers/{serverId}/duelInvites/{inviteId}": {
+      "schema": { "$ref": "#/entities/DuelInvite" },
+      "description": "Direct 1v1 duel challenge invites readable only by sender and recipient."
+    },
+    "/servers/{serverId}/coinDonations/{donationId}": {
+      "schema": { "$ref": "#/entities/CoinDonation" },
+      "description": "Pending and claimed peer-to-peer coin gifts readable only by sender and recipient."
+    }
+  }
+}
